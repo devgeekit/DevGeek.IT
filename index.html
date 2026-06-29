@@ -1,0 +1,2896 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="DevGeek.IT — профессиональная удалённая ИТ-помощь. Настройка компьютера из любой точки мира." />
+    <meta name="theme-color" content="#0B0F19" />
+    <title>DevGeek.IT — Удалённая ИТ-помощь</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+    <style>
+        /* ===== Глобальные стили ===== */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --bg: #0B0F19;
+            --surface: rgba(30, 41, 59, 0.4);
+            --accent: #00F2FE;
+            --accent2: #0070F3;
+            --text: #FFFFFF;
+            --muted: #94A3B8;
+            --font: 'Inter', sans-serif;
+            --mono: 'JetBrains Mono', monospace;
+        }
+        html,
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font);
+            scroll-behavior: smooth;
+            min-height: 100vh;
+        }
+        body {
+            background-image: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(0, 112, 243, 0.15), transparent),
+                radial-gradient(ellipse 60% 40% at 80% 50%, rgba(0, 242, 254, 0.08), transparent);
+            background-attachment: fixed;
+        }
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--accent), var(--accent2));
+            border-radius: 10px;
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .glass {
+            background: var(--surface);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-strong {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .cyber-card {
+            position: relative;
+            background: var(--surface);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            overflow: hidden;
+            border-radius: 16px;
+        }
+        .cyber-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(0, 242, 254, 0.3);
+            box-shadow: 0 0 25px rgba(0, 242, 254, 0.25), 0 10px 40px rgba(0, 112, 243, 0.15);
+        }
+        .cyber-grid {
+            background-image: linear-gradient(rgba(0, 242, 254, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 242, 254, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        .pulse-dot {
+            position: relative;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #10F981;
+        }
+        .pulse-dot::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: #10F981;
+            animation: ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+        }
+        @keyframes ping {
+            75%,
+            100% {
+                transform: scale(2.4);
+                opacity: 0;
+            }
+        }
+        @keyframes pulse-glow {
+            0%,
+            100% {
+                box-shadow: 0 0 15px rgba(0, 242, 254, 0.5), 0 0 30px rgba(0, 112, 243, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 25px rgba(0, 242, 254, 0.8), 0 0 50px rgba(0, 112, 243, 0.5);
+            }
+        }
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+        @keyframes scan {
+            0% {
+                transform: translateY(-100%);
+            }
+            100% {
+                transform: translateY(100%);
+            }
+        }
+        @keyframes spin-slow {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+        @keyframes spin-slow-reverse {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(-360deg);
+            }
+        }
+        @keyframes fade-in {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        @keyframes slide-up {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes modal-in {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        .animate-pulse-glow {
+            animation: pulse-glow 2.4s ease-in-out infinite;
+        }
+        .animate-scan {
+            animation: scan 3s linear infinite;
+        }
+
+        /* ===== Контейнер ===== */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.25rem;
+        }
+        .section {
+            padding: 6rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+        @media (min-width: 768px) {
+            .section {
+                padding: 8rem 0;
+            }
+        }
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--surface);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 9999px;
+            padding: 0.375rem 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.75rem;
+            font-family: var(--mono);
+            color: var(--accent);
+            letter-spacing: 0.1em;
+        }
+        .tag .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent);
+            animation: pulse-glow 1.6s infinite;
+        }
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            border-radius: 9999px;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            color: #0B0F19;
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary:hover {
+            transform: scale(1.03);
+        }
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            border-radius: 9999px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--text);
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            background: transparent;
+            cursor: pointer;
+        }
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* ===== Шапка ===== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            transition: all 0.5s ease;
+            padding: 1.25rem 0;
+            border-bottom: 1px solid transparent;
+        }
+        header.scrolled {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 0.75rem 0;
+        }
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+        }
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.5);
+        }
+        .logo-icon svg {
+            width: 20px;
+            height: 20px;
+            color: #0B0F19;
+        }
+        .nav-links {
+            display: none;
+            gap: 2.25rem;
+        }
+        .nav-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            transition: width 0.3s;
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .header-actions .btn-help {
+            display: none;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1.25rem;
+            border-radius: 9999px;
+            border: 1px solid rgba(0, 242, 254, 0.5);
+            color: var(--accent);
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        .header-actions .btn-help:hover {
+            background: var(--accent);
+            color: #0B0F19;
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.6);
+        }
+        .header-actions .btn-help .status {
+            position: relative;
+            width: 8px;
+            height: 8px;
+        }
+        .header-actions .btn-help .status .ring {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: var(--accent);
+            opacity: 0.75;
+            animation: ping 1.6s infinite;
+        }
+        .header-actions .btn-help .status .core {
+            position: relative;
+            display: block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+        .burger {
+            display: block;
+            background: var(--surface);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 0.5rem;
+            color: var(--text);
+            cursor: pointer;
+        }
+        .burger svg {
+            width: 20px;
+            height: 20px;
+        }
+        .mobile-menu {
+            display: none;
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 0.75rem;
+            padding: 1rem;
+            border-radius: 0 0 12px 12px;
+            animation: fade-in 0.3s ease;
+        }
+        .mobile-menu.open {
+            display: block;
+        }
+        .mobile-menu a {
+            display: block;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            color: var(--muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .mobile-menu a:hover {
+            color: var(--accent);
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .mobile-menu .btn-help-mobile {
+            display: block;
+            margin-top: 0.5rem;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            border: 1px solid rgba(0, 242, 254, 0.5);
+            color: var(--accent);
+            text-align: center;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .mobile-menu .btn-help-mobile:hover {
+            background: var(--accent);
+            color: #0B0F19;
+        }
+
+        @media (min-width: 1024px) {
+            .nav-links {
+                display: flex;
+            }
+            .burger {
+                display: none;
+            }
+            .header-actions .btn-help {
+                display: inline-flex;
+            }
+        }
+
+        /* ===== Hero ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 7rem;
+            padding-bottom: 5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+        .hero-canvas canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            background: linear-gradient(to bottom, rgba(11, 15, 25, 0.4), rgba(11, 15, 25, 0.6), rgba(11, 15, 25, 0.9));
+        }
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            opacity: 0.3;
+            background-image: linear-gradient(rgba(0, 242, 254, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 242, 254, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        .hero-glow1 {
+            position: absolute;
+            top: 25%;
+            left: 25%;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: var(--accent);
+            opacity: 0.15;
+            filter: blur(150px);
+            z-index: 2;
+            animation: pulse-glow 3s infinite;
+        }
+        .hero-glow2 {
+            position: absolute;
+            bottom: 25%;
+            right: 25%;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: var(--accent2);
+            opacity: 0.25;
+            filter: blur(130px);
+            z-index: 2;
+            animation: pulse-glow 3s infinite 1s;
+        }
+        .hero-floating {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .hero-floating .icon {
+            position: absolute;
+            background: var(--surface);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 0.5rem;
+            opacity: 0.6;
+            animation: float 6s ease-in-out infinite;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .hero-floating .icon svg {
+            width: 100%;
+            height: 100%;
+        }
+        .hero-floating .icon:nth-child(1) {
+            top: 10%;
+            left: 5%;
+            width: 48px;
+            height: 48px;
+            animation-delay: 0s;
+        }
+        .hero-floating .icon:nth-child(2) {
+            top: 20%;
+            right: 5%;
+            width: 32px;
+            height: 32px;
+            animation-delay: 1s;
+        }
+        .hero-floating .icon:nth-child(3) {
+            bottom: 30%;
+            left: 6%;
+            width: 64px;
+            height: 64px;
+            animation-delay: 2s;
+        }
+        .hero-floating .icon:nth-child(4) {
+            bottom: 20%;
+            right: 4%;
+            width: 48px;
+            height: 48px;
+            animation-delay: 0.5s;
+        }
+        .hero-floating .icon:nth-child(5) {
+            top: 40%;
+            right: 3%;
+            width: 32px;
+            height: 32px;
+            animation-delay: 1.5s;
+        }
+        .hero-floating .icon:nth-child(6) {
+            bottom: 10%;
+            left: 12%;
+            width: 32px;
+            height: 32px;
+            animation-delay: 2.5s;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        @media (min-width: 1024px) {
+            .hero-content {
+                grid-template-columns: 1fr 1fr;
+                gap: 3rem;
+            }
+        }
+        .hero-text .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--surface);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 9999px;
+            padding: 0.375rem 1rem;
+            margin-bottom: 2rem;
+            animation: fade-in 0.8s ease;
+        }
+        .hero-text .status-badge span {
+            font-size: 0.75rem;
+            font-family: var(--mono);
+            color: var(--muted);
+            letter-spacing: 0.05em;
+        }
+        .hero-text h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            line-height: 1.05;
+            letter-spacing: -0.025em;
+            animation: slide-up 0.8s ease;
+        }
+        .hero-text h1 .block {
+            display: block;
+        }
+        .hero-text h1 .gradient {
+            margin-top: 0.5rem;
+        }
+        .hero-text p {
+            margin-top: 1.75rem;
+            font-size: 1.125rem;
+            color: var(--muted);
+            max-width: 36rem;
+            line-height: 1.7;
+            animation: slide-up 0.8s ease 0.15s both;
+        }
+        .hero-text .actions {
+            margin-top: 2.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            animation: slide-up 0.8s ease 0.3s both;
+        }
+        .hero-text .metrics {
+            margin-top: 4rem;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            max-width: 28rem;
+            animation: slide-up 0.8s ease 0.45s both;
+        }
+        .hero-text .metrics .item {
+            border-left: 2px solid rgba(0, 242, 254, 0.5);
+            padding-left: 1rem;
+        }
+        .hero-text .metrics .item .value {
+            font-size: 1.5rem;
+            font-weight: 800;
+            font-family: var(--mono);
+        }
+        .hero-text .metrics .item .label {
+            font-size: 0.625rem;
+            color: var(--muted);
+            margin-top: 0.25rem;
+        }
+        @media (min-width: 640px) {
+            .hero-text h1 {
+                font-size: 3.5rem;
+            }
+        }
+        @media (min-width: 768px) {
+            .hero-text h1 {
+                font-size: 4.5rem;
+            }
+        }
+        @media (min-width: 1024px) {
+            .hero-text h1 {
+                font-size: 5.5rem;
+            }
+        }
+
+        /* Hero визуал */
+        .hero-visual {
+            position: relative;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+        @media (min-width: 1024px) {
+            .hero-visual {
+                display: flex;
+            }
+        }
+        .hero-visual .orbits {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .hero-visual .orbits .ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid rgba(0, 242, 254, 0.2);
+        }
+        .hero-visual .orbits .ring:nth-child(1) {
+            width: 500px;
+            height: 500px;
+            animation: spin-slow 40s linear infinite;
+        }
+        .hero-visual .orbits .ring:nth-child(2) {
+            width: 420px;
+            height: 420px;
+            border-style: dashed;
+            border-color: rgba(0, 112, 243, 0.3);
+            animation: spin-slow-reverse 30s linear infinite;
+        }
+        .hero-visual .orbits .ring:nth-child(3) {
+            width: 500px;
+            height: 500px;
+            animation: spin-slow 40s linear infinite;
+        }
+        .hero-visual .orbits .dot {
+            position: absolute;
+            border-radius: 50%;
+            box-shadow: 0 0 15px currentColor;
+        }
+        .hero-visual .orbits .dot.top {
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 12px;
+            height: 12px;
+            background: var(--accent);
+            color: var(--accent);
+        }
+        .hero-visual .orbits .dot.bottom {
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 8px;
+            background: var(--accent2);
+            color: var(--accent2);
+        }
+        .hero-visual .center {
+            position: relative;
+            z-index: 10;
+            animation: float 6s ease-in-out infinite;
+        }
+        .hero-visual .center .glow {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle, var(--accent), var(--accent2));
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            transform: scale(0.75);
+        }
+        .hero-visual .center svg {
+            position: relative;
+            width: 450px;
+            height: 450px;
+            filter: drop-shadow(0 0 30px rgba(0, 242, 254, 0.4));
+        }
+        .hero-visual .badge {
+            position: absolute;
+            background: var(--surface);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 0.5rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.75rem;
+            font-family: var(--mono);
+            animation: float 6s ease-in-out infinite;
+        }
+        .hero-visual .badge.online {
+            top: 2.5rem;
+            right: 2.5rem;
+            animation-delay: 0.5s;
+            color: var(--accent);
+        }
+        .hero-visual .badge.protected {
+            bottom: 2.5rem;
+            left: 2.5rem;
+            animation-delay: 1.5s;
+            color: #10F981;
+        }
+        .hero-visual .badge.cpu {
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+            animation-delay: 2s;
+        }
+        .hero-visual .badge.cpu span {
+            color: var(--accent);
+        }
+        .hero-visual .badge .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--muted);
+            font-size: 0.625rem;
+            font-family: var(--mono);
+            letter-spacing: 0.2em;
+        }
+        .scroll-indicator .line {
+            width: 1px;
+            height: 2.5rem;
+            background: linear-gradient(to bottom, var(--accent), transparent);
+            animation: pulse-glow 2s infinite;
+        }
+        @media (min-width: 768px) {
+            .scroll-indicator {
+                display: flex;
+            }
+        }
+
+        /* ===== Features ===== */
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+        @media (min-width: 768px) {
+            .features-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        .feature-card {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+        }
+        .feature-card .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        .feature-card .header .tag {
+            font-size: 0.625rem;
+            color: var(--muted);
+            letter-spacing: 0.2em;
+            background: transparent;
+            border: none;
+            padding: 0;
+        }
+        .feature-card .header .line {
+            width: 2rem;
+            height: 1px;
+            background: linear-gradient(to right, var(--accent), transparent);
+        }
+        .feature-card .icon-wrap {
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(0, 242, 254, 0.2), rgba(0, 112, 243, 0.1));
+            border: 1px solid rgba(0, 242, 254, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+            transition: all 0.5s ease;
+        }
+        .feature-card:hover .icon-wrap {
+            box-shadow: 0 0 25px rgba(0, 242, 254, 0.5);
+            transform: scale(1.1);
+        }
+        .feature-card .icon-wrap svg {
+            width: 28px;
+            height: 28px;
+        }
+        .feature-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 0.75rem;
+        }
+        .feature-card p {
+            color: var(--muted);
+            line-height: 1.6;
+            flex: 1;
+        }
+        .feature-card .footer {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--muted);
+            font-family: var(--mono);
+            font-size: 0.875rem;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+        .feature-card .footer:hover {
+            color: var(--accent);
+        }
+        .feature-card .footer svg {
+            width: 16px;
+            height: 16px;
+            transition: transform 0.3s;
+        }
+        .feature-card .footer:hover svg {
+            transform: translateX(4px);
+        }
+
+        /* ===== Модальные окна ===== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            background: rgba(11, 15, 25, 0.8);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            animation: fade-in 0.3s ease;
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+        .modal-box {
+            max-width: 560px;
+            width: 100%;
+            background: rgba(30, 41, 59, 0.9);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 2rem;
+            position: relative;
+            animation: modal-in 0.3s ease;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+        }
+        .modal-box .close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: none;
+            color: var(--muted);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            font-size: 1.25rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-box .close:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text);
+        }
+        .modal-box .modal-tag {
+            display: inline-block;
+            background: rgba(0, 242, 254, 0.15);
+            color: var(--accent);
+            font-size: 0.625rem;
+            font-family: var(--mono);
+            letter-spacing: 0.1em;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            margin-bottom: 1rem;
+        }
+        .modal-box h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: var(--text);
+        }
+        .modal-box .modal-desc {
+            color: var(--muted);
+            line-height: 1.7;
+            font-size: 1rem;
+        }
+        .modal-box .modal-desc strong {
+            color: var(--text);
+        }
+        .modal-box .os-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1.25rem;
+            padding: 0.5rem 1rem;
+            background: rgba(0, 242, 254, 0.08);
+            border: 1px solid rgba(0, 242, 254, 0.2);
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-family: var(--mono);
+            color: var(--accent);
+        }
+        .modal-box .os-badge svg {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+        }
+        .modal-box .modal-actions {
+            margin-top: 2rem;
+            display: flex;
+            gap: 0.75rem;
+        }
+        .modal-box .modal-actions .btn-close-modal {
+            padding: 0.625rem 1.5rem;
+            border-radius: 9999px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: transparent;
+            color: var(--text);
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .modal-box .modal-actions .btn-close-modal:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--accent);
+        }
+        .modal-box .modal-actions .btn-primary {
+            padding: 0.625rem 1.5rem;
+            font-size: 0.875rem;
+        }
+
+        /* ===== Services ===== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+        @media (min-width: 1024px) {
+            .services-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        .service-card {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+        }
+        .service-card .top {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+        .service-card .top .code {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .service-card .top .code .bar {
+            width: 2rem;
+            height: 2px;
+            border-radius: 2px;
+        }
+        .service-card .top .code span {
+            font-size: 0.75rem;
+            font-family: var(--mono);
+            color: var(--muted);
+            letter-spacing: 0.2em;
+        }
+        .service-card .top .status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.625rem;
+            font-family: var(--mono);
+            color: var(--muted);
+            letter-spacing: 0.1em;
+        }
+        .service-card .top .status .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #10F981;
+            animation: pulse-glow 1.6s infinite;
+        }
+        .service-card .image {
+            height: 160px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: rgba(30, 41, 59, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            transition: transform 0.5s ease;
+            position: relative;
+        }
+        .service-card:hover .image {
+            transform: scale(1.02);
+        }
+        .service-card .image .glow-bg {
+            position: absolute;
+            inset: 0;
+            opacity: 0.3;
+            transition: opacity 0.5s;
+            filter: blur(40px);
+            transform: scale(0.75);
+        }
+        .service-card:hover .image .glow-bg {
+            opacity: 0.5;
+        }
+        .service-card .image svg {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            padding: 1rem;
+            color: rgba(0, 242, 254, 0.6);
+            transition: color 0.3s;
+        }
+        .service-card:hover .image svg {
+            color: rgba(0, 242, 254, 0.9);
+        }
+        .service-card .image .corners {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+        .service-card .image .corners span {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-color: rgba(255, 255, 255, 0.3);
+            border-style: solid;
+            border-width: 0;
+        }
+        .service-card .image .corners .tl {
+            top: 8px;
+            left: 8px;
+            border-top-width: 1px;
+            border-left-width: 1px;
+        }
+        .service-card .image .corners .tr {
+            top: 8px;
+            right: 8px;
+            border-top-width: 1px;
+            border-right-width: 1px;
+        }
+        .service-card .image .corners .bl {
+            bottom: 8px;
+            left: 8px;
+            border-bottom-width: 1px;
+            border-left-width: 1px;
+        }
+        .service-card .image .corners .br {
+            bottom: 8px;
+            right: 8px;
+            border-bottom-width: 1px;
+            border-right-width: 1px;
+        }
+        .service-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        .service-card .sub {
+            color: var(--accent);
+            font-family: var(--mono);
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+        }
+        .service-card .desc {
+            color: var(--muted);
+            font-size: 0.875rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+        .service-card .prices {
+            list-style: none;
+            margin-bottom: 1.5rem;
+            flex: 1;
+        }
+        .service-card .prices li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            font-size: 0.875rem;
+        }
+        .service-card .prices li:last-child {
+            border-bottom: none;
+        }
+        .service-card .prices li .name {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        .service-card .prices li .name .dot {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 6px var(--accent);
+            flex-shrink: 0;
+            transition: all 0.2s;
+        }
+        .service-card:hover .prices li .name .dot {
+            width: 8px;
+        }
+        .service-card .prices li .price {
+            color: var(--accent);
+            font-family: var(--mono);
+            font-weight: 600;
+            font-size: 0.75rem;
+            flex-shrink: 0;
+        }
+        .service-card .featured {
+            margin-top: auto;
+            padding-top: 1.25rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .service-card .featured .box {
+            position: relative;
+            overflow: hidden;
+            padding: 1rem;
+            border-radius: 8px;
+            background: linear-gradient(135deg, rgba(0, 242, 254, 0.15), rgba(0, 112, 243, 0.15));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .service-card .featured .box .shine {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: translateX(-100%);
+            transition: transform 1s ease;
+        }
+        .service-card:hover .featured .box .shine {
+            transform: translateX(100%);
+        }
+        .service-card .featured .box .inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+        .service-card .featured .box .inner .left .badge {
+            font-size: 0.625rem;
+            font-family: var(--mono);
+            color: var(--accent);
+            letter-spacing: 0.2em;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        .service-card .featured .box .inner .left .name {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+        .service-card .featured .box .inner .price {
+            font-size: 1.25rem;
+            font-weight: 800;
+            font-family: var(--mono);
+        }
+
+        .services-note {
+            margin-top: 2.5rem;
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--muted);
+            font-family: var(--mono);
+            letter-spacing: 0.025em;
+        }
+        .services-note .highlight {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* ===== Dashboard ===== */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        @media (min-width: 1024px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 4rem;
+            }
+        }
+        .dashboard-left .metrics-mini {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 2.5rem;
+            max-width: 20rem;
+        }
+        .dashboard-left .metrics-mini .card {
+            background: var(--surface);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 1.25rem;
+            transition: border-color 0.3s;
+        }
+        .dashboard-left .metrics-mini .card:hover {
+            border-color: rgba(0, 242, 254, 0.3);
+        }
+        .dashboard-left .metrics-mini .card .label {
+            font-size: 0.625rem;
+            font-family: var(--mono);
+            color: var(--muted);
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+        .dashboard-left .metrics-mini .card .value {
+            font-size: 1.875rem;
+            font-weight: 800;
+            font-family: var(--mono);
+            color: var(--text);
+        }
+        .dashboard-left .metrics-mini .card .value .accent {
+            color: var(--accent);
+        }
+
+        .dashboard-panel {
+            position: relative;
+        }
+        .dashboard-panel .glow-wrap {
+            position: absolute;
+            inset: -1rem;
+            background: linear-gradient(135deg, rgba(0, 242, 254, 0.2), transparent, rgba(0, 112, 243, 0.2));
+            border-radius: 24px;
+            filter: blur(40px);
+            opacity: 0.6;
+        }
+        .dashboard-panel .panel {
+            position: relative;
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        .dashboard-panel .panel .window-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.75rem 1.25rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(0, 0, 0, 0.2);
+        }
+        .dashboard-panel .panel .window-bar .dots {
+            display: flex;
+            gap: 0.375rem;
+        }
+        .dashboard-panel .panel .window-bar .dots span {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        .dashboard-panel .panel .window-bar .dots span:nth-child(1) {
+            background: #FF5F57;
+        }
+        .dashboard-panel .panel .window-bar .dots span:nth-child(2) {
+            background: #FEBC2E;
+        }
+        .dashboard-panel .panel .window-bar .dots span:nth-child(3) {
+            background: #28C840;
+        }
+        .dashboard-panel .panel .window-bar .path {
+            font-size: 0.75rem;
+            font-family: var(--mono);
+            color: var(--muted);
+            letter-spacing: 0.05em;
+        }
+        .dashboard-panel .panel .window-bar .placeholder {
+            width: 3rem;
+        }
+        .dashboard-panel .panel .panel-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .dashboard-panel .panel .panel-header .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+        .dashboard-panel .panel .panel-header .top .info .version {
+            font-size: 0.75rem;
+            font-family: var(--mono);
+            color: var(--muted);
+            letter-spacing: 0.1em;
+            margin-bottom: 0.375rem;
+        }
+        .dashboard-panel .panel .panel-header .top .info h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+        @media (min-width: 768px) {
+            .dashboard-panel .panel .panel-header .top .info h3 {
+                font-size: 1.5rem;
+            }
+        }
+        .dashboard-panel .panel .panel-header .top .badge-safe {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.375rem 0.75rem;
+            border-radius: 9999px;
+            background: rgba(16, 249, 129, 0.1);
+            border: 1px solid rgba(16, 249, 129, 0.3);
+        }
+        .dashboard-panel .panel .panel-header .top .badge-safe span {
+            font-size: 0.75rem;
+            font-weight: 600;
+            font-family: var(--mono);
+            color: #10F981;
+            letter-spacing: 0.05em;
+        }
+        .dashboard-panel .panel .panel-header .status-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.75rem;
+            margin-top: 1.25rem;
+            font-size: 0.875rem;
+            color: var(--muted);
+        }
+        .dashboard-panel .panel .panel-header .status-row .label {
+            font-family: var(--mono);
+            color: var(--accent);
+        }
+        .dashboard-panel .panel .panel-header .status-row .val {
+            color: #10F981;
+            font-weight: 600;
+        }
+        .dashboard-panel .panel .settings {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .dashboard-panel .panel .settings .row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: border-color 0.3s;
+        }
+        .dashboard-panel .panel .settings .row:hover {
+            border-color: rgba(0, 242, 254, 0.3);
+        }
+        .dashboard-panel .panel .settings .row .left {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .dashboard-panel .panel .settings .row .left .icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, rgba(0, 242, 254, 0.2), rgba(0, 112, 243, 0.1));
+            border: 1px solid rgba(0, 242, 254, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+        }
+        .dashboard-panel .panel .settings .row .left .icon svg {
+            width: 20px;
+            height: 20px;
+        }
+        .dashboard-panel .panel .settings .row .left .info .title {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+        .dashboard-panel .panel .settings .row .left .info .sub {
+            font-size: 0.75rem;
+            font-family: var(--mono);
+            color: var(--muted);
+            margin-top: 0.125rem;
+        }
+        .dashboard-panel .panel .settings .row .right {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .dashboard-panel .panel .settings .row .right .state {
+            font-size: 0.75rem;
+            font-family: var(--mono);
+        }
+        .toggle {
+            position: relative;
+            width: 52px;
+            height: 28px;
+            background: rgba(148, 163, 184, 0.3);
+            border-radius: 9999px;
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            flex-shrink: 0;
+            outline: none;
+        }
+        .toggle.active {
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.5);
+        }
+        .toggle::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 22px;
+            height: 22px;
+            background: #0B0F19;
+            border-radius: 50%;
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+        .toggle.active::after {
+            transform: translateX(24px);
+            background: #fff;
+        }
+        .dashboard-panel .panel .settings .mini-metrics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .dashboard-panel .panel .settings .mini-metrics .m {
+            text-align: center;
+            background: var(--surface);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            padding: 0.75rem;
+            transition: border-color 0.3s;
+        }
+        .dashboard-panel .panel .settings .mini-metrics .m:hover {
+            border-color: rgba(0, 242, 254, 0.3);
+        }
+        .dashboard-panel .panel .settings .mini-metrics .m .label {
+            font-size: 0.5rem;
+            font-family: var(--mono);
+            color: var(--muted);
+            letter-spacing: 0.1em;
+        }
+        .dashboard-panel .panel .settings .mini-metrics .m .value {
+            font-size: 0.875rem;
+            font-family: var(--mono);
+            color: var(--text);
+            margin-top: 0.25rem;
+        }
+        .dashboard-panel .panel .settings .mini-metrics .m .status {
+            font-size: 0.5rem;
+            font-family: var(--mono);
+            color: #10F981;
+            margin-top: 0.25rem;
+        }
+        .dashboard-panel .panel .scan-line {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            border-radius: 16px;
+        }
+        .dashboard-panel .panel .scan-line .line {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(to right, transparent, var(--accent), transparent);
+            opacity: 0.3;
+            animation: scan 3s linear infinite;
+        }
+        .dashboard-panel .corners {
+            position: absolute;
+            inset: -8px;
+            pointer-events: none;
+        }
+        .dashboard-panel .corners span {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-color: var(--accent);
+            border-style: solid;
+            border-width: 0;
+        }
+        .dashboard-panel .corners .tl {
+            top: 0;
+            left: 0;
+            border-top-width: 2px;
+            border-left-width: 2px;
+        }
+        .dashboard-panel .corners .tr {
+            top: 0;
+            right: 0;
+            border-top-width: 2px;
+            border-right-width: 2px;
+        }
+        .dashboard-panel .corners .bl {
+            bottom: 0;
+            left: 0;
+            border-bottom-width: 2px;
+            border-left-width: 2px;
+        }
+        .dashboard-panel .corners .br {
+            bottom: 0;
+            right: 0;
+            border-bottom-width: 2px;
+            border-right-width: 2px;
+        }
+
+        /* ===== Contact ===== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin-top: 3rem;
+        }
+        @media (min-width: 640px) {
+            .contact-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        .contact-card {
+            padding: 1.5rem;
+            text-align: left;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+        }
+        .contact-card .icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: rgba(0, 242, 254, 0.1);
+            border: 1px solid rgba(0, 242, 254, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            transition: box-shadow 0.3s;
+        }
+        .contact-card:hover .icon {
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.5);
+        }
+        .contact-card .icon svg {
+            width: 20px;
+            height: 20px;
+        }
+        .contact-card .label {
+            font-size: 0.625rem;
+            font-family: var(--mono);
+            color: var(--muted);
+            letter-spacing: 0.1em;
+            margin-bottom: 0.25rem;
+        }
+        .contact-card .value {
+            font-weight: 600;
+            color: var(--text);
+        }
+        .contact-card .hint {
+            font-size: 0.75rem;
+            color: var(--muted);
+            margin-top: 0.25rem;
+        }
+        .contact-card .hint-accent {
+            color: var(--accent);
+        }
+        .contact-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 3rem;
+        }
+
+        /* ===== Footer ===== */
+        footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 4rem;
+            position: relative;
+        }
+        footer .top-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--accent), transparent);
+            opacity: 0.4;
+        }
+        footer .inner {
+            padding: 3rem 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 1.25rem;
+        }
+        footer .logo-small {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        footer .logo-small .icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.5);
+        }
+        footer .logo-small .icon svg {
+            width: 16px;
+            height: 16px;
+            color: #0B0F19;
+        }
+        footer .logo-small .name {
+            font-size: 1.125rem;
+            font-weight: 800;
+        }
+        footer .text {
+            color: var(--muted);
+            font-size: 0.875rem;
+            max-width: 24rem;
+        }
+        footer .text a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        footer .text a:hover {
+            text-decoration: underline;
+        }
+        footer .links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            font-size: 0.75rem;
+            font-family: var(--mono);
+            color: var(--muted);
+        }
+        footer .links a {
+            color: var(--muted);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        footer .links a:hover {
+            color: var(--accent);
+        }
+        footer .links .sep {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            align-self: center;
+        }
+        footer .divider {
+            width: 4rem;
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.2), transparent);
+        }
+        footer .copyright {
+            font-size: 0.625rem;
+            color: rgba(148, 163, 184, 0.7);
+            font-family: var(--mono);
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 640px) {
+            .hero-text h1 {
+                font-size: 2.25rem;
+            }
+            .hero-text .metrics {
+                grid-template-columns: 1fr 1fr;
+                gap: 0.75rem;
+            }
+            .dashboard-panel .panel .settings .row {
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+            .dashboard-panel .panel .settings .mini-metrics {
+                grid-template-columns: 1fr 1fr;
+            }
+            .modal-box {
+                padding: 1.5rem;
+            }
+        }
+        @media (max-width: 480px) {
+            .hero-text .metrics {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header id="header">
+        <div class="container header-inner">
+            <a href="#" class="logo">
+                <span class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="16 18 22 12 16 6" />
+                        <polyline points="8 6 2 12 8 18" />
+                    </svg>
+                </span>
+                <span class="gradient-text">DevGeek.IT</span>
+            </a>
+            <nav class="nav-links">
+                <a href="#features">Блог</a>
+                <a href="#features">Инструкции</a>
+                <a href="#services">Услуги</a>
+                <a href="#contacts">Контакты</a>
+            </nav>
+            <div class="header-actions">
+                <a href="#contacts" class="btn-help">
+                    <span class="status">
+                        <span class="ring"></span>
+                        <span class="core"></span>
+                    </span>
+                    Нужна помощь
+                </a>
+                <button class="burger" id="burgerBtn" aria-label="Меню">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="burgerIcon">
+                        <path d="M4 7h16" stroke-linecap="round" />
+                        <path d="M4 12h16" stroke-linecap="round" />
+                        <path d="M4 17h16" stroke-linecap="round" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#features">Блог</a>
+            <a href="#features">Инструкции</a>
+            <a href="#services">Услуги</a>
+            <a href="#contacts">Контакты</a>
+            <a href="#contacts" class="btn-help-mobile">Нужна помощь</a>
+        </div>
+    </header>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="hero">
+        <div class="hero-canvas" id="heroCanvas"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-grid"></div>
+        <div class="hero-glow1"></div>
+        <div class="hero-glow2"></div>
+        <div class="hero-floating">
+            <div class="icon" style="top:10%;left:5%;width:48px;height:48px;animation-delay:0s">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+            </div>
+            <div class="icon" style="top:20%;right:5%;width:32px;height:32px;animation-delay:1s">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="16 18 22 12 16 6" />
+                    <polyline points="8 6 2 12 8 18" />
+                </svg>
+            </div>
+            <div class="icon" style="bottom:30%;left:6%;width:64px;height:64px;animation-delay:2s">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" />
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+            </div>
+            <div class="icon" style="bottom:20%;right:4%;width:48px;height:48px;animation-delay:0.5s">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="4" y="4" width="16" height="16" rx="2" />
+                    <rect x="9" y="9" width="6" height="6" />
+                    <line x1="9" y1="1" x2="9" y2="4" />
+                    <line x1="15" y1="1" x2="15" y2="4" />
+                    <line x1="9" y1="20" x2="9" y2="23" />
+                    <line x1="15" y1="20" x2="15" y2="23" />
+                </svg>
+            </div>
+            <div class="icon" style="top:40%;right:3%;width:32px;height:32px;animation-delay:1.5s">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="4 17 10 11 4 5" />
+                    <line x1="12" y1="19" x2="20" y2="19" />
+                </svg>
+            </div>
+            <div class="icon" style="bottom:10%;left:12%;width:32px;height:32px;animation-delay:2.5s">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12.55a11 11 0 0 1 14.08 0" />
+                    <path d="M1.42 9a16 16 0 0 1 21.16 0" />
+                    <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+                    <line x1="12" y1="20" x2="12.01" y2="20" />
+                </svg>
+            </div>
+        </div>
+
+        <div class="container hero-content">
+            <div class="hero-text">
+                <div class="status-badge">
+                    <span class="pulse-dot" style="width:8px;height:8px;"></span>
+                    <span>СИСТЕМА АКТИВНА · ОНЛАЙН 24/7</span>
+                </div>
+                <h1>
+                    <span class="block">DevGeek.IT — Ваш эксперт</span>
+                    <span class="block gradient gradient-text" style="margin-top:0.5rem;">по удалённой ИТ-помощи</span>
+                </h1>
+                <p>
+                    Профессиональная настройка вашего компьютера из любой точки мира.
+                    <span style="color:var(--text);font-weight:500;">Сложные технологии — простым языком.</span>
+                </p>
+                <div class="actions">
+                    <a href="#contacts" class="btn-primary animate-pulse-glow">
+                        Заказать настройку
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                            <polyline points="12 5 19 12 12 19" />
+                        </svg>
+                    </a>
+                    <a href="https://web.max.ru/-76349085691304" target="_blank" rel="noopener" class="btn-secondary">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                        </svg>
+                        MAX-канал DevGeek
+                    </a>
+                </div>
+                <div class="metrics">
+                    <div class="item">
+                        <div class="value gradient-text">24/7</div>
+                        <div class="label">Онлайн-поддержка</div>
+                    </div>
+                    <div class="item">
+                        <div class="value gradient-text">500+</div>
+                        <div class="label">Настроенных систем</div>
+                    </div>
+                    <div class="item">
+                        <div class="value gradient-text">100%</div>
+                        <div class="label">Удалённо и безопасно</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="orbits">
+                    <div class="ring"></div>
+                    <div class="ring"></div>
+                    <div class="ring">
+                        <span class="dot top"></span>
+                        <span class="dot bottom"></span>
+                    </div>
+                </div>
+                <div class="center">
+                    <div class="glow"></div>
+                    <svg viewBox="0 0 400 400">
+                        <circle cx="200" cy="200" r="140" fill="none" stroke="rgba(0,242,254,0.2)" stroke-width="2" />
+                        <circle cx="200" cy="200" r="100" fill="none" stroke="rgba(0,112,243,0.15)" stroke-width="1.5" stroke-dasharray="8 8" />
+                        <circle cx="200" cy="200" r="60" fill="none" stroke="rgba(0,242,254,0.3)" stroke-width="2" />
+                        <circle cx="200" cy="200" r="30" fill="rgba(0,242,254,0.15)" stroke="#00F2FE" stroke-width="2" />
+                        <circle cx="200" cy="200" r="12" fill="#00F2FE" filter="url(#glow)" />
+                        <defs>
+                            <radialGradient id="glow">
+                                <stop offset="0%" stop-color="#00F2FE" stop-opacity="1" />
+                                <stop offset="100%" stop-color="#0070F3" stop-opacity="0.5" />
+                            </radialGradient>
+                        </defs>
+                        <circle cx="270" cy="200" r="5" fill="#00F2FE" opacity="0.8" />
+                        <circle cx="130" cy="200" r="5" fill="#0070F3" opacity="0.8" />
+                        <circle cx="200" cy="270" r="5" fill="#00F2FE" opacity="0.8" />
+                        <circle cx="200" cy="130" r="5" fill="#0070F3" opacity="0.8" />
+                        <circle cx="250" cy="250" r="4" fill="#00F2FE" opacity="0.6" />
+                        <circle cx="150" cy="150" r="4" fill="#0070F3" opacity="0.6" />
+                        <circle cx="250" cy="150" r="4" fill="#00F2FE" opacity="0.6" />
+                        <circle cx="150" cy="250" r="4" fill="#0070F3" opacity="0.6" />
+                        <line x1="200" y1="200" x2="270" y2="200" stroke="rgba(0,242,254,0.15)" stroke-width="1" />
+                        <line x1="200" y1="200" x2="130" y2="200" stroke="rgba(0,242,254,0.15)" stroke-width="1" />
+                        <line x1="200" y1="200" x2="200" y2="270" stroke="rgba(0,242,254,0.15)" stroke-width="1" />
+                        <line x1="200" y1="200" x2="200" y2="130" stroke="rgba(0,242,254,0.15)" stroke-width="1" />
+                        <text x="200" y="210" text-anchor="middle" fill="#00F2FE" font-size="18" font-family="'JetBrains Mono',monospace" font-weight="700" letter-spacing="2">DG</text>
+                    </svg>
+                </div>
+                <div class="badge online">
+                    <span class="pulse-dot" style="width:6px;height:6px;"></span>
+                    ONLINE
+                </div>
+                <div class="badge protected">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    ЗАЩИЩЕНО
+                </div>
+                <div class="badge cpu">
+                    <span>CPU:</span> 12%
+                </div>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <span>SCROLL</span>
+            <div class="line"></div>
+        </div>
+    </section>
+
+    <!-- ===== FEATURES ===== -->
+    <section class="section" id="features">
+        <div class="cyber-grid" style="position:absolute;inset:0;opacity:0.2;pointer-events:none;"></div>
+        <div style="position:absolute;top:5rem;right:2.5rem;width:300px;height:300px;border-radius:50%;background:var(--accent);opacity:0.1;filter:blur(100px);pointer-events:none;"></div>
+        <div style="position:absolute;bottom:5rem;left:2.5rem;width:300px;height:300px;border-radius:50%;background:var(--accent2);opacity:0.1;filter:blur(100px);pointer-events:none;"></div>
+        <div class="container">
+            <div style="max-width:48rem;margin-bottom:4rem;">
+                <div class="tag"><span class="dot"></span> НАШИ ПРЕИМУЩЕСТВА</div>
+                <h2 style="font-size:2.25rem;font-weight:800;letter-spacing:-0.025em;line-height:1.2;">
+                    Почему <span class="gradient-text">DevGeek.IT</span>?
+                </h2>
+                <p style="margin-top:1.25rem;font-size:1.125rem;color:var(--muted);max-width:36rem;">
+                    Три ключевых направления, которые делают технологии доступными и безопасными для каждого пользователя.
+                </p>
+            </div>
+            <div class="features-grid">
+                <!-- 1. Безопасность -->
+                <div class="cyber-card feature-card" data-modal="security">
+                    <div class="header">
+                        <span class="tag" style="background:transparent;border:none;padding:0;font-size:0.625rem;color:var(--muted);letter-spacing:0.2em;">01 · SECURITY</span>
+                        <span class="line"></span>
+                    </div>
+                    <div class="icon-wrap" style="color:#00F2FE;border-color:rgba(0,242,254,0.3);">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                            <path d="M9 12l2 2 4-4" />
+                        </svg>
+                    </div>
+                    <h3>Безопасность</h3>
+                    <p>Безопасность и цифровая грамотность простым языком. Защита личных данных без сложных терминов.</p>
+                    <div class="footer" data-modal="security">
+                        Подробнее
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                            <polyline points="12 5 19 12 12 19" />
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- 2. Инструкции -->
+                <div class="cyber-card feature-card" data-modal="guides">
+                    <div class="header">
+                        <span class="tag" style="background:transparent;border:none;padding:0;font-size:0.625rem;color:var(--muted);letter-spacing:0.2em;">02 · GUIDES</span>
+                        <span class="line"></span>
+                    </div>
+                    <div class="icon-wrap" style="color:#0070F3;border-color:rgba(0,112,243,0.3);">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                            <line x1="9" y1="13" x2="15" y2="13" />
+                            <line x1="9" y1="17" x2="15" y2="17" />
+                        </svg>
+                    </div>
+                    <h3>Инструкции</h3>
+                    <p>Практические инструкции. Пошаговые гайды для Windows, Linux и смартфонов.</p>
+                    <div class="footer" data-modal="guides">
+                        Подробнее
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                            <polyline points="12 5 19 12 12 19" />
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- 3. Аналитика -->
+                <div class="cyber-card feature-card" data-modal="analytics">
+                    <div class="header">
+                        <span class="tag" style="background:transparent;border:none;padding:0;font-size:0.625rem;color:var(--muted);letter-spacing:0.2em;">03 · ANALYTICS</span>
+                        <span class="line"></span>
+                    </div>
+                    <div class="icon-wrap" style="color:#8B5CF6;border-color:rgba(139,92,246,0.3);">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="20" x2="18" y2="10" />
+                            <line x1="12" y1="20" x2="12" y2="4" />
+                            <line x1="6" y1="20" x2="6" y2="14" />
+                            <line x1="3" y1="20" x2="21" y2="20" />
+                        </svg>
+                    </div>
+                    <h3>Аналитика</h3>
+                    <p>Разбор важных ИТ‑новостей и угроз, которые касаются каждого.</p>
+                    <div class="footer" data-modal="analytics">
+                        Подробнее
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                            <polyline points="12 5 19 12 12 19" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== МОДАЛЬНЫЕ ОКНА ===== -->
+    <!-- Модалка: Безопасность -->
+    <div class="modal-overlay" id="modal-security">
+        <div class="modal-box">
+            <button class="close" data-close="security">&times;</button>
+            <span class="modal-tag">01 · SECURITY</span>
+            <h2>Безопасность</h2>
+            <div class="modal-desc">
+                <p><strong>Защита личных данных без сложных терминов.</strong></p>
+                <p style="margin-top:0.75rem;">
+                    Я помогаю пользователям <strong>Windows</strong> и <strong>Linux</strong> настроить надёжную защиту:
+                </p>
+                <ul style="margin-top:0.75rem;padding-left:1.25rem;color:var(--muted);list-style-type:disc;line-height:1.8;">
+                    <li>Обнаружение и удаление вредоносного ПО</li>
+                    <li>Настройка файрволов и антивирусов</li>
+                    <li>Шифрование дисков и конфиденциальных данных</li>
+                    <li>Обучение основам цифровой гигиены</li>
+                </ul>
+                <p style="margin-top:1rem;">
+                    Всё объясняю простым языком — никаких заумных терминов, только понятные инструкции.
+                </p>
+            </div>
+            <div class="os-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+                    <line x1="8" y1="21" x2="16" y2="21" />
+                    <line x1="12" y1="17" x2="12" y2="21" />
+                </svg>
+                Поддержка Windows · Linux
+            </div>
+            <div class="modal-actions">
+                <button class="btn-close-modal" data-close="security">Закрыть</button>
+                <a href="#contacts" class="btn-primary" style="padding:0.625rem 1.5rem;font-size:0.875rem;">Заказать настройку</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модалка: Инструкции -->
+    <div class="modal-overlay" id="modal-guides">
+        <div class="modal-box">
+            <button class="close" data-close="guides">&times;</button>
+            <span class="modal-tag">02 · GUIDES</span>
+            <h2>Инструкции</h2>
+            <div class="modal-desc">
+                <p><strong>Пошаговые гайды для Windows, Linux и смартфонов.</strong></p>
+                <p style="margin-top:0.75rem;">
+                    Я создаю подробные, визуальные руководства, которые помогут вам самостоятельно решить типовые задачи:
+                </p>
+                <ul style="margin-top:0.75rem;padding-left:1.25rem;color:var(--muted);list-style-type:disc;line-height:1.8;">
+                    <li>Установка и настройка ОС (Windows 10/11, Ubuntu, Mint)</li>
+                    <li>Оптимизация производительности и удаление «мусора»</li>
+                    <li>Настройка сетевых подключений и VPN</li>
+                    <li>Руководства по работе с популярными программами</li>
+                </ul>
+                <p style="margin-top:1rem;">
+                    Каждый гайд сопровождается скриншотами и чёткими шагами — справится даже новичок.
+                </p>
+            </div>
+            <div class="os-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+                    <line x1="8" y1="21" x2="16" y2="21" />
+                    <line x1="12" y1="17" x2="12" y2="21" />
+                </svg>
+                Поддержка Windows · Linux
+            </div>
+            <div class="modal-actions">
+                <button class="btn-close-modal" data-close="guides">Закрыть</button>
+                <a href="#contacts" class="btn-primary" style="padding:0.625rem 1.5rem;font-size:0.875rem;">Заказать настройку</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модалка: Аналитика -->
+    <div class="modal-overlay" id="modal-analytics">
+        <div class="modal-box">
+            <button class="close" data-close="analytics">&times;</button>
+            <span class="modal-tag">03 · ANALYTICS</span>
+            <h2>Аналитика</h2>
+            <div class="modal-desc">
+                <p><strong>Разбор важных ИТ‑новостей и угроз, которые касаются каждого.</strong></p>
+                <p style="margin-top:0.75rem;">
+                    Я слежу за киберугрозами и рассказываю о них понятным языком, чтобы вы были в безопасности:
+                </p>
+                <ul style="margin-top:0.75rem;padding-left:1.25rem;color:var(--muted);list-style-type:disc;line-height:1.8;">
+                    <li>Актуальные вирусы и методы защиты от них</li>
+                    <li>Уязвимости в Windows и Linux — как их закрыть</li>
+                    <li>Новости цифровой приватности и законодательства</li>
+                    <li>Рекомендации по безопасному поведению в сети</li>
+                </ul>
+                <p style="margin-top:1rem;">
+                    Вы всегда будете знать, какие угрозы реальны, а какие — просто шум.
+                </p>
+            </div>
+            <div class="os-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+                    <line x1="8" y1="21" x2="16" y2="21" />
+                    <line x1="12" y1="17" x2="12" y2="21" />
+                </svg>
+                Поддержка Windows · Linux
+            </div>
+            <div class="modal-actions">
+                <button class="btn-close-modal" data-close="analytics">Закрыть</button>
+                <a href="#contacts" class="btn-primary" style="padding:0.625rem 1.5rem;font-size:0.875rem;">Заказать настройку</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== SERVICES ===== -->
+    <section class="section" id="services">
+        <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:800px;height:400px;border-radius:50%;background:var(--accent2);opacity:0.08;filter:blur(120px);pointer-events:none;"></div>
+        <div class="cyber-grid" style="position:absolute;inset:0;opacity:0.1;pointer-events:none;"></div>
+        <div class="container">
+            <div style="display:flex;flex-direction:column;gap:1.5rem;margin-bottom:4rem;">
+                <div>
+                    <div class="tag"><span class="dot"></span> SERVICES · ЦЕНЫ ОРЕНБУРГ 2026</div>
+                    <h2 style="font-size:2.25rem;font-weight:800;letter-spacing:-0.025em;line-height:1.2;">
+                        Техническое ядро <br style="display:none;" class="md-block" />
+                        <span class="gradient-text">наших услуг</span>
+                    </h2>
+                </div>
+                <p style="color:var(--muted);max-width:28rem;font-size:1rem;text-align:left;">
+                    Три направления работы — от установки ОС до защиты от современных угроз. Всё удалённо, безопасно и по честным ценам.
+                </p>
+            </div>
+
+            <div class="services-grid">
+                <!-- SYS -->
+                <div class="cyber-card service-card">
+                    <div class="top">
+                        <div class="code">
+                            <span class="bar" style="background:linear-gradient(90deg,#22D3EE,#3B82F6);"></span>
+                            <span>[SYS]</span>
+                        </div>
+                        <div class="status"><span class="dot"></span> ACTIVE</div>
+                    </div>
+                    <div class="image">
+                        <div class="glow-bg" style="background:radial-gradient(circle,#00F2FE,transparent);"></div>
+                        <svg viewBox="0 0 200 120" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="10" y="10" width="180" height="70" rx="8" stroke="#00F2FE" opacity="0.4" />
+                            <rect x="30" y="30" width="60" height="30" rx="4" stroke="#00F2FE" opacity="0.6" />
+                            <rect x="110" y="30" width="60" height="30" rx="4" stroke="#0070F3" opacity="0.6" />
+                            <line x1="30" y1="50" x2="170" y2="50" stroke="rgba(255,255,255,0.1)" />
+                            <line x1="30" y1="60" x2="130" y2="60" stroke="rgba(255,255,255,0.05)" />
+                            <circle cx="50" cy="95" r="8" fill="#10F981" opacity="0.6" />
+                            <circle cx="100" cy="95" r="8" fill="#FBBF24" opacity="0.6" />
+                            <circle cx="150" cy="95" r="8" fill="#EF4444" opacity="0.6" />
+                        </svg>
+                        <div class="corners"><span class="tl"></span><span class="tr"></span><span class="bl"></span><span class="br"></span></div>
+                    </div>
+                    <h3>Системы</h3>
+                    <div class="sub">ОС и производительность</div>
+                    <div class="desc">Переустановка и оптимизация ОС. Работаем с Windows и Linux, устраняем критические сбои и настраиваем систему под ваши задачи.</div>
+                    <ul class="prices">
+                        <li><span class="name"><span class="dot"></span> Переустановка Windows 10/11</span><span class="price">1 500 ₽</span></li>
+                        <li><span class="name"><span class="dot"></span> Переустановка Linux (Ubuntu, Mint)</span><span class="price">1 500 ₽</span></li>
+                        <li><span class="name"><span class="dot"></span> Устранение критических сбоев (BSOD)</span><span class="price">1 200 ₽</span></li>
+                        <li><span class="name"><span class="dot"></span> Оптимизация скорости работы</span><span class="price">1 000 ₽</span></li>
+                    </ul>
+                    <div class="featured">
+                        <div class="box">
+                            <div class="shine"></div>
+                            <div class="inner">
+                                <div class="left">
+                                    <div class="badge">★ РЕКОМЕНДУЕМ</div>
+                                    <div class="name">Полная настройка системы</div>
+                                </div>
+                                <div class="price gradient-text">2 500 ₽</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SFT -->
+                <div class="cyber-card service-card">
+                    <div class="top">
+                        <div class="code">
+                            <span class="bar" style="background:linear-gradient(90deg,#3B82F6,#6366F1);"></span>
+                            <span>[SFT]</span>
+                        </div>
+                        <div class="status"><span class="dot"></span> ACTIVE</div>
+                    </div>
+                    <div class="image">
+                        <div class="glow-bg" style="background:radial-gradient(circle,#0070F3,transparent);"></div>
+                        <svg viewBox="0 0 200 120" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="10" y="10" width="180" height="100" rx="6" stroke="#0070F3" opacity="0.3" />
+                            <rect x="20" y="20" width="80" height="50" rx="4" stroke="#0070F3" opacity="0.5" />
+                            <line x1="30" y1="30" x2="90" y2="30" stroke="#00F2FE" opacity="0.5" />
+                            <line x1="30" y1="40" x2="70" y2="40" stroke="#00F2FE" opacity="0.3" />
+                            <line x1="30" y1="50" x2="80" y2="50" stroke="#00F2FE" opacity="0.4" />
+                            <rect x="110" y="20" width="70" height="50" rx="4" stroke="#8B5CF6" opacity="0.5" />
+                            <line x1="120" y1="30" x2="170" y2="30" stroke="#8B5CF6" opacity="0.4" />
+                            <line x1="120" y1="40" x2="160" y2="40" stroke="#8B5CF6" opacity="0.3" />
+                            <line x1="120" y1="50" x2="150" y2="50" stroke="#8B5CF6" opacity="0.4" />
+                            <rect x="20" y="80" width="160" height="20" rx="3" stroke="rgba(255,255,255,0.15)" />
+                            <rect x="30" y="86" width="40" height="8" rx="2" fill="#00F2FE" opacity="0.4" />
+                            <rect x="80" y="86" width="60" height="8" rx="2" fill="#0070F3" opacity="0.3" />
+                        </svg>
+                        <div class="corners"><span class="tl"></span><span class="tr"></span><span class="bl"></span><span class="br"></span></div>
+                    </div>
+                    <h3>Софт</h3>
+                    <div class="sub">Приложения и рабочие среды</div>
+                    <div class="desc">Установка и тонкая настройка ПО. Профессиональный софт, рабочие среды и тюнинг производительности под конкретные задачи.</div>
+                    <ul class="prices">
+                        <li><span class="name"><span class="dot"></span> Базовый пакет софта (браузер, офис)</span><span class="price">800 ₽</span></li>
+                        <li><span class="name"><span class="dot"></span> Настройка профессионального ПО</span><span class="price">от 1 500 ₽</span></li>
+                        <li><span class="name"><span class="dot"></span> Тюнинг рабочих сред (IDE, графика)</span><span class="price">1 200 ₽</span></li>
+                        <li><span class="name"><span class="dot"></span> Интеграция облачных сервисов</span><span class="price">1 000 ₽</span></li>
+                    </ul>
+                    <div class="featured">
+                        <div class="box">
+                            <div class="shine"></div>
+                            <div class="inner">
+                                <div class="left">
+                                    <div class="badge">★ РЕКОМЕНДУЕМ</div>
+                                    <div class="name">Пакет «Рабочая станция»</div>
+                                </div>
+                                <div class="price gradient-text">3 000 ₽</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SEC -->
+                <div class="cyber-card service-card">
+                    <div class="top">
+                        <div class="code">
+                            <span class="bar" style="background:linear-gradient(90deg,#6366F1,#8B5CF6);"></span>
+                            <span>[SEC]</span>
+                        </div>
+                        <div class="status"><span class="dot"></span> ACTIVE</div>
+                    </div>
+                    <div class="image">
+                        <div class="glow-bg" style="background:radial-gradient(circle,#8B5CF6,transparent);"></div>
+                        <svg viewBox="0 0 200 120" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M100 20 L120 45 L180 50 L135 90 L145 145 L100 120 L55 145 L65 90 L20 50 L80 45 Z" stroke="#8B5CF6" opacity="0.4" />
+                            <circle cx="100" cy="80" r="18" stroke="#8B5CF6" opacity="0.5" />
+                            <circle cx="100" cy="80" r="8" fill="#8B5CF6" opacity="0.6" />
+                            <line x1="100" y1="62" x2="100" y2="50" stroke="#8B5CF6" opacity="0.3" />
+                            <line x1="100" y1="98" x2="100" y2="110" stroke="#8B5CF6" opacity="0.3" />
+                            <line x1="82" y1="80" x2="70" y2="80" stroke="#8B5CF6" opacity="0.3" />
+                            <line x1="118" y1="80" x2="130" y2="80" stroke="#8B5CF6" opacity="0.3" />
+                            <circle cx="45" cy="45" r="4" fill="#10F981" opacity="0.5" />
+                            <circle cx="155" cy="45" r="4" fill="#10F981" opacity="0.5" />
+                            <circle cx="45" cy="105" r="4" fill="#10F981" opacity="0.5" />
+                            <circle cx="155" cy="105" r="4" fill="#10F981" opacity="0.5" />
+                        </svg>
+                        <div class="corners"><span class="tl"></span><span class="tr"></span><span class="bl"></span><span class="br"></span></div>
+                    </div>
+                    <h3>Безопасность</h3>
+                    <div class="sub">Защита и аудит</div>
+                    <div class="desc">Комплексная защита системы. Удаление вредоносного ПО, блокировка трекеров и полный аудит безопасности вашего устройства.</div>
+                    <ul class="prices">
+                        <li><span class="name"><span class="dot"></span> Удаление вирусов и малвари</span><span class="price">1 200 ₽</span></li>
+                        <li><span class="name"><span class="dot"></span> Блокировка трекеров и рекламы</span><span class="price">700 ₽</span></li>
+                        <li><span class="name"><span class="dot"></span> Полный аудит безопасности</span><span class="price">1 800 ₽</span></li>
+                        <li><span class="name"><span class="dot"></span> Настройка 2FA и шифрования</span><span class="price">1 000 ₽</span></li>
+                    </ul>
+                    <div class="featured">
+                        <div class="box">
+                            <div class="shine"></div>
+                            <div class="inner">
+                                <div class="left">
+                                    <div class="badge">★ РЕКОМЕНДУЕМ</div>
+                                    <div class="name">Комплексная защита</div>
+                                </div>
+                                <div class="price gradient-text">2 800 ₽</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="services-note">
+                * Цены указаны для г. Оренбург. Для других регионов — уточняется при заказе.
+                <br style="display:none;" class="md-block" />
+                Первая диагностика и консультация — <span class="highlight">бесплатно</span>.
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== DASHBOARD ===== -->
+    <section class="section" id="dashboard">
+        <div class="cyber-grid" style="position:absolute;inset:0;opacity:0.2;pointer-events:none;"></div>
+        <div style="position:absolute;top:0;right:0;width:500px;height:500px;border-radius:50%;background:var(--accent);opacity:0.06;filter:blur(120px);pointer-events:none;"></div>
+        <div class="container">
+            <div class="dashboard-grid">
+                <div class="dashboard-left">
+                    <div class="tag"><span class="dot"></span> ПАНЕЛЬ УПРАВЛЕНИЯ</div>
+                    <h2 style="font-size:2.25rem;font-weight:800;letter-spacing:-0.025em;line-height:1.2;">
+                        Полный контроль <br />
+                        <span class="gradient-text">вашей системы</span>
+                    </h2>
+                    <p style="margin-top:1.5rem;font-size:1.125rem;color:var(--muted);max-width:28rem;">
+                        Наглядная панель управления, где вы в любой момент видите статус защиты и можете мгновенно изменить ключевые параметры безопасности.
+                    </p>
+                    <div class="metrics-mini">
+                        <div class="card">
+                            <div class="label">АПТАЙМ</div>
+                            <div class="value">99.9<span class="accent">%</span></div>
+                        </div>
+                        <div class="card">
+                            <div class="label">УГРОЗ БЛОК.</div>
+                            <div class="value">1284</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-panel">
+                    <div class="glow-wrap"></div>
+                    <div class="panel">
+                        <div class="window-bar">
+                            <div class="dots"><span></span><span></span><span></span></div>
+                            <div class="path">devgeek://panel/main</div>
+                            <div class="placeholder"></div>
+                        </div>
+                        <div class="panel-header">
+                            <div class="top">
+                                <div class="info">
+                                    <div class="version">DASHBOARD · v2.4.0</div>
+                                    <h3>Панель управления DevGeek</h3>
+                                </div>
+                                <div class="badge-safe">
+                                    <span class="pulse-dot" style="width:6px;height:6px;"></span>
+                                    <span>Безопасно</span>
+                                </div>
+                            </div>
+                            <div class="status-row">
+                                <span class="label">STATUS:</span>
+                                <span>Статус защиты системы:</span>
+                                <span class="val">Безопасно</span>
+                            </div>
+                        </div>
+                        <div class="settings">
+                            <div class="row" id="row2fa">
+                                <div class="left">
+                                    <div class="icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                                            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                                        </svg>
+                                    </div>
+                                    <div class="info">
+                                        <div class="title">Двухфакторная аутентификация</div>
+                                        <div class="sub">2FA · SMS / TOTP</div>
+                                    </div>
+                                </div>
+                                <div class="right">
+                                    <span class="state" id="state2fa">Вкл</span>
+                                    <button class="toggle active" id="toggle2fa" aria-label="2FA"></button>
+                                </div>
+                            </div>
+                            <div class="row" id="rowPrivacy">
+                                <div class="left">
+                                    <div class="icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                                            <line x1="1" y1="1" x2="23" y2="23" />
+                                        </svg>
+                                    </div>
+                                    <div class="info">
+                                        <div class="title">Режим приватности</div>
+                                        <div class="sub">PRIVACY · MAXIMUM</div>
+                                    </div>
+                                </div>
+                                <div class="right">
+                                    <span class="state" id="statePrivacy">Максимум</span>
+                                    <button class="toggle active" id="togglePrivacy" aria-label="Privacy"></button>
+                                </div>
+                            </div>
+                            <div class="mini-metrics">
+                                <div class="m"><div class="label">CPU</div><div class="value">12%</div><div class="status">● NORMAL</div></div>
+                                <div class="m"><div class="label">RAM</div><div class="value">4.2GB</div><div class="status">● NORMAL</div></div>
+                                <div class="m"><div class="label">NET</div><div class="value">↑ 2.1 MB/s</div><div class="status">● NORMAL</div></div>
+                            </div>
+                        </div>
+                        <div class="scan-line"><div class="line"></div></div>
+                    </div>
+                    <div class="corners"><span class="tl"></span><span class="tr"></span><span class="bl"></span><span class="br"></span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="section" id="contacts" style="text-align:center;">
+        <div class="cyber-grid" style="position:absolute;inset:0;opacity:0.2;pointer-events:none;"></div>
+        <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:600px;border-radius:50%;background:var(--accent2);opacity:0.08;filter:blur(120px);pointer-events:none;"></div>
+        <div class="container" style="max-width:56rem;margin:0 auto;">
+            <div class="tag" style="margin:0 auto 1.5rem;"><span class="dot"></span> УСТАНОВИТЬ СОЕДИНЕНИЕ</div>
+            <h2 style="font-size:2.25rem;font-weight:800;letter-spacing:-0.025em;line-height:1.1;">
+                Готовы решить <br style="display:none;" class="md-block" />
+                <span class="gradient-text">вашу ИТ-задачу?</span>
+            </h2>
+            <p style="margin:1.5rem auto 0;font-size:1.125rem;color:var(--muted);max-width:36rem;">
+                Свяжитесь со мной любым удобным способом. Первая диагностика — бесплатно. Работаю удалённо по всей России, включая Оренбург.
+            </p>
+
+            <div class="contact-grid">
+                <a href="tel:+79225554554" class="cyber-card contact-card">
+                    <div class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                        </svg>
+                    </div>
+                    <div class="label">ТЕЛЕФОН · ОРЕНБУРГ</div>
+                    <div class="value">+7 (922) 555-45-54</div>
+                    <div class="hint">Пн–Вс · 10:00–22:00</div>
+                </a>
+                <a href="mailto:DevGeek.IT@gmail.com" class="cyber-card contact-card">
+                    <div class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                            <polyline points="22,6 12,13 2,6" />
+                        </svg>
+                    </div>
+                    <div class="label">EMAIL</div>
+                    <div class="value" style="word-break:break-all;">DevGeek.IT@gmail.com</div>
+                    <div class="hint">Отвечаю в течение часа</div>
+                </a>
+                <a href="https://web.max.ru/-76349085691304" target="_blank" rel="noopener" class="cyber-card contact-card">
+                    <div class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                        </svg>
+                    </div>
+                    <div class="label">MAX · КАНАЛ</div>
+                    <div class="value">DevGeek в MAX</div>
+                    <div class="hint hint-accent">Подписаться на канал →</div>
+                </a>
+            </div>
+
+            <div class="contact-actions">
+                <a href="https://web.max.ru/-76349085691304" target="_blank" rel="noopener" class="btn-primary animate-pulse-glow">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                    </svg>
+                    Написать в MAX
+                </a>
+                <a href="#services" class="btn-secondary">Посмотреть услуги и цены</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="top-line"></div>
+        <div class="container">
+            <div class="inner">
+                <div class="logo-small">
+                    <span class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="16 18 22 12 16 6" />
+                            <polyline points="8 6 2 12 8 18" />
+                        </svg>
+                    </span>
+                    <span class="name gradient-text">DevGeek.IT</span>
+                </div>
+                <div class="text">
+                    Для моего канала в приложении <a href="https://web.max.ru/-76349085691304" target="_blank" rel="noopener">MAX</a>
+                </div>
+                <div class="links">
+                    <a href="tel:+79225554554">+7 (922) 555-45-54</a>
+                    <span class="sep"></span>
+                    <a href="mailto:DevGeek.IT@gmail.com">DevGeek.IT@gmail.com</a>
+                    <span class="sep"></span>
+                    <a href="https://web.max.ru/-76349085691304" target="_blank" rel="noopener">MAX-канал</a>
+                </div>
+                <div class="divider"></div>
+                <div class="copyright">© DevGeek.IT, 2026</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== СКРИПТЫ ===== -->
+    <script>
+        // ============================================================
+        //  1. HEADER — скролл + бургер
+        // ============================================================
+        (function() {
+            const header = document.getElementById('header');
+            const burgerBtn = document.getElementById('burgerBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const burgerIcon = document.getElementById('burgerIcon');
+
+            let menuOpen = false;
+
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 20) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+
+            burgerBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                menuOpen = !menuOpen;
+                mobileMenu.classList.toggle('open', menuOpen);
+                if (menuOpen) {
+                    burgerIcon.innerHTML =
+                        '<path d="M6 6l12 12M6 18L18 6" stroke-linecap="round" stroke-linejoin="round"/>';
+                } else {
+                    burgerIcon.innerHTML =
+                        '<path d="M4 7h16" stroke-linecap="round"/><path d="M4 12h16" stroke-linecap="round"/><path d="M4 17h16" stroke-linecap="round"/>';
+                }
+            });
+
+            mobileMenu.querySelectorAll('a').forEach(function(link) {
+                link.addEventListener('click', function() {
+                    menuOpen = false;
+                    mobileMenu.classList.remove('open');
+                    burgerIcon.innerHTML =
+                        '<path d="M4 7h16" stroke-linecap="round"/><path d="M4 12h16" stroke-linecap="round"/><path d="M4 17h16" stroke-linecap="round"/>';
+                });
+            });
+
+            document.addEventListener('click', function(e) {
+                if (menuOpen && !header.contains(e.target)) {
+                    menuOpen = false;
+                    mobileMenu.classList.remove('open');
+                    burgerIcon.innerHTML =
+                        '<path d="M4 7h16" stroke-linecap="round"/><path d="M4 12h16" stroke-linecap="round"/><path d="M4 17h16" stroke-linecap="round"/>';
+                }
+            });
+        })();
+
+        // ============================================================
+        //  2. CANVAS — анимированный фон
+        // ============================================================
+        (function() {
+            const container = document.getElementById('heroCanvas');
+            if (!container) return;
+
+            const canvas = document.createElement('canvas');
+            canvas.style.width = '100%';
+            canvas.style.height = '100%';
+            canvas.style.display = 'block';
+            container.appendChild(canvas);
+
+            const ctx = canvas.getContext('2d');
+            let w, h, dpr;
+            let particles = [];
+            const density = 0.8;
+            const lineDist = 140;
+            let mouse = { x: 0, y: 0, active: false };
+
+            function resize() {
+                dpr = window.devicePixelRatio || 1;
+                const rect = container.getBoundingClientRect();
+                w = rect.width;
+                h = rect.height;
+                canvas.width = w * dpr;
+                canvas.height = h * dpr;
+                ctx.scale(dpr, dpr);
+                initParticles();
+            }
+
+            function initParticles() {
+                particles = [];
+                const count = Math.floor((w * h * density) / 10000);
+                for (let i = 0; i < count; i++) {
+                    const color = Math.random() > 0.5 ? '#00F2FE' : '#0070F3';
+                    particles.push({
+                        x: Math.random() * w,
+                        y: Math.random() * h,
+                        vx: (Math.random() - 0.5) * 0.4,
+                        vy: (Math.random() - 0.5) * 0.4,
+                        size: Math.random() * 2 + 0.5,
+                        opacity: Math.random() * 0.5 + 0.3,
+                        color: color,
+                    });
+                }
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, w, h);
+
+                particles.forEach(function(p) {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.x < 0 || p.x > w) p.vx *= -1;
+                    if (p.y < 0 || p.y > h) p.vy *= -1;
+
+                    if (mouse.active) {
+                        const dx = mouse.x - p.x;
+                        const dy = mouse.y - p.y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < 200) {
+                            p.vx += (dx / dist) * 0.01;
+                            p.vy += (dy / dist) * 0.01;
+                        }
+                    }
+                    const speed = Math.sqrt(p.vx * p.vx + p.vy * p.vy);
+                    if (speed > 1) {
+                        p.vx = (p.vx / speed) * 1;
+                        p.vy = (p.vy / speed) * 1;
+                    }
+                });
+
+                for (let i = 0; i < particles.length; i++) {
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x;
+                        const dy = particles[i].y - particles[j].y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < lineDist) {
+                            const opacity = (1 - dist / lineDist) * 0.25;
+                            ctx.strokeStyle = 'rgba(0, 242, 254, ' + opacity + ')';
+                            ctx.lineWidth = 0.5;
+                            ctx.beginPath();
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.stroke();
+                        }
+                    }
+                }
+
+                particles.forEach(function(p) {
+                    const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.size * 4);
+                    const alphaHex = Math.floor(p.opacity * 255).toString(16).padStart(2, '0');
+                    grad.addColorStop(0, p.color + alphaHex);
+                    grad.addColorStop(1, p.color + '00');
+                    ctx.fillStyle = grad;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size * 4, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.fillStyle = p.color;
+                    ctx.globalAlpha = p.opacity;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.globalAlpha = 1;
+                });
+
+                if (mouse.active) {
+                    const grad = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 250);
+                    grad.addColorStop(0, 'rgba(0, 242, 254, 0.15)');
+                    grad.addColorStop(1, 'rgba(0, 242, 254, 0)');
+                    ctx.fillStyle = grad;
+                    ctx.fillRect(0, 0, w, h);
+                }
+
+                requestAnimationFrame(animate);
+            }
+
+            function onMouseMove(e) {
+                const rect = container.getBoundingClientRect();
+                mouse.x = e.clientX - rect.left;
+                mouse.y = e.clientY - rect.top;
+                mouse.active = true;
+            }
+
+            function onMouseLeave() {
+                mouse.active = false;
+            }
+
+            resize();
+            animate();
+
+            window.addEventListener('resize', resize);
+            container.addEventListener('mousemove', onMouseMove);
+            container.addEventListener('mouseleave', onMouseLeave);
+        })();
+
+        // ============================================================
+        //  3. DASHBOARD — переключатели
+        // ============================================================
+        (function() {
+            const toggle2fa = document.getElementById('toggle2fa');
+            const togglePrivacy = document.getElementById('togglePrivacy');
+            const state2fa = document.getElementById('state2fa');
+            const statePrivacy = document.getElementById('statePrivacy');
+
+            function update2fa(active) {
+                toggle2fa.classList.toggle('active', active);
+                state2fa.textContent = active ? 'Вкл' : 'Выкл';
+            }
+
+            function updatePrivacy(active) {
+                togglePrivacy.classList.toggle('active', active);
+                statePrivacy.textContent = active ? 'Максимум' : 'Базовый';
+            }
+
+            toggle2fa.addEventListener('click', function() {
+                const active = !this.classList.contains('active');
+                update2fa(active);
+            });
+
+            togglePrivacy.addEventListener('click', function() {
+                const active = !this.classList.contains('active');
+                updatePrivacy(active);
+            });
+        })();
+
+        // ============================================================
+        //  4. МОДАЛЬНЫЕ ОКНА
+        // ============================================================
+        (function() {
+            // Открытие по клику на "Подробнее" или на саму карточку (data-modal)
+            const openers = document.querySelectorAll('[data-modal]');
+            const modals = {
+                security: document.getElementById('modal-security'),
+                guides: document.getElementById('modal-guides'),
+                analytics: document.getElementById('modal-analytics'),
+            };
+
+            function openModal(id) {
+                if (modals[id]) {
+                    modals[id].classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                }
+            }
+
+            function closeModal(id) {
+                if (modals[id]) {
+                    modals[id].classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            }
+
+            // Обработчики для открытия
+            openers.forEach(function(el) {
+                el.addEventListener('click', function(e) {
+                    const modalId = this.dataset.modal;
+                    if (modalId) {
+                        e.preventDefault();
+                        openModal(modalId);
+                    }
+                });
+            });
+
+            // Закрытие по крестику и кнопкам
+            document.querySelectorAll('[data-close]').forEach(function(el) {
+                el.addEventListener('click', function() {
+                    const id = this.dataset.close;
+                    closeModal(id);
+                });
+            });
+
+            // Закрытие по клику на оверлей
+            document.querySelectorAll('.modal-overlay').forEach(function(overlay) {
+                overlay.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        const id = this.id.replace('modal-', '');
+                        closeModal(id);
+                    }
+                });
+            });
+
+            // Закрытие по ESC
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    document.querySelectorAll('.modal-overlay.active').forEach(function(modal) {
+                        const id = modal.id.replace('modal-', '');
+                        closeModal(id);
+                    });
+                }
+            });
+        })();
+    </script>
+
+</body>
+</html>
